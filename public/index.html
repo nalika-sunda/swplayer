@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#120d1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Afterglow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="stylesheet" href="/style.css" />
+  <title>Afterglow</title>
+</head>
+<body>
+  <!-- Home -->
+  <section id="library" class="screen page">
+    <header id="home-hero" class="hero home-hero" hidden>
+      <img id="home-hero-img" class="hero-img" alt="" />
+      <p class="greet"><b id="greet"></b> <span id="status-line"></span></p>
+      <div class="hero-in">
+        <h1 id="home-hero-title" class="show-title"></h1>
+        <p id="home-hero-meta" class="meta"></p>
+        <button id="home-hero-btn" class="resume" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg><span></span>
+        </button>
+      </div>
+    </header>
+    <ul id="series-list" class="rows"></ul>
+    <p id="home-empty" class="empty" hidden>No videos yet. Put a folder of <code>.mp4</code> files for each series inside <code>videos/</code>, then reload.</p>
+  </section>
+
+  <!-- Series page -->
+  <section id="series-page" class="screen page" hidden>
+    <div id="sp-bar" class="sp-bar">
+      <button id="sp-back" class="round-btn" type="button" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span id="sp-bar-title" class="sp-bar-title" aria-hidden="true"></span>
+    </div>
+    <header class="hero series-hero">
+      <img id="sp-img" class="hero-img" alt="" />
+      <div class="hero-in"><h1 id="sp-title" class="show-title"></h1></div>
+    </header>
+    <div class="sp-body">
+      <p id="sp-desc" class="desc"></p>
+      <button id="sp-btn" class="resume" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg><span></span>
+      </button>
+      <p id="sp-facts" class="facts"></p>
+      <button id="sp-earlier" class="earlier" type="button" hidden></button>
+      <ol id="sp-eps" class="eps"></ol>
+    </div>
+  </section>
+
+  <!-- Player -->
+  <section id="player" class="screen" hidden>
+    <div id="stage" class="stage">
+      <video id="video" playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+      <div id="subs" class="subs" aria-live="off"></div>
+      <div id="spinner" class="spinner" hidden></div>
+      <div id="tap-hint" class="tap-hint" hidden>Tap to play</div>
+      <div id="paused-icon" class="paused-icon" hidden>
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+      </div>
+      <div id="toast" class="toast" hidden></div>
+    </div>
+
+    <div id="chrome" class="chrome">
+      <div class="top-bar">
+        <button id="btn-back" class="icon-btn" aria-label="Back to series">
+          <svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z" /></svg>
+        </button>
+        <div class="title-wrap">
+          <div id="series-title" class="series-title"></div>
+          <div id="ep-label" class="ep-label"></div>
+        </div>
+        <button id="btn-rotate" class="icon-btn" aria-label="Rotate sideways video" hidden>
+          <svg viewBox="0 0 24 24"><path d="M16.5 2.5A10 10 0 0 1 22 11h-1.5a8.5 8.5 0 0 0-4.6-7.1L14.6 5.2 14.2 1l4.2.4zM9.2 4.6a1.5 1.5 0 0 1 2.1 0l8.1 8.1a1.5 1.5 0 0 1 0 2.1l-4.6 4.6a1.5 1.5 0 0 1-2.1 0l-8.1-8.1a1.5 1.5 0 0 1 0-2.1zm1 1.6L6.2 10.2l7.6 7.6 4-4zM7.5 21.5A10 10 0 0 1 2 13h1.5a8.5 8.5 0 0 0 4.6 7.1l1.3-1.3.4 4.2-4.2-.4z" /></svg>
+        </button>
+        <button id="btn-fit" class="icon-btn" aria-label="Toggle fill / fit">
+          <svg viewBox="0 0 24 24"><path d="M19 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 12H5V7h14zM7 9h3V8H6v4h1zm10 6h-3v1h4v-4h-1z" /></svg>
+        </button>
+        <button id="btn-fs" class="icon-btn" aria-label="Full screen">
+          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z" /></svg>
+        </button>
+      </div>
+
+      <div class="bottom-bar">
+        <div id="vol-row" class="vol-row" hidden>
+          <button id="btn-mute" class="icon-btn" aria-label="Mute">
+            <svg viewBox="0 0 24 24"><path /></svg>
+          </button>
+          <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume" />
+          <span id="vol-pct" class="vol-pct">100%</span>
+        </div>
+        <div class="side-actions">
+          <button id="btn-prev" class="icon-btn" aria-label="Previous episode">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" /></svg>
+          </button>
+          <button id="btn-eps" class="icon-btn" aria-label="Episodes">
+            <svg viewBox="0 0 24 24"><path d="M4 5h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 15h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z" /></svg>
+          </button>
+          <button id="btn-next" class="icon-btn" aria-label="Next episode">
+            <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" /></svg>
+          </button>
+          <button id="btn-cc" class="icon-btn text-btn cc-btn" aria-label="Subtitles" hidden>CC</button>
+          <button id="btn-speed" class="icon-btn text-btn" aria-label="Playback speed">1×</button>
+          <button id="btn-vol" class="icon-btn" aria-label="Volume" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path /></svg>
+          </button>
+        </div>
+        <div class="time-row">
+          <span id="t-cur">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+          <span id="t-dur">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Episode sheet -->
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <span>Episodes</span>
+          <label class="autoplay-toggle"><input id="autoplay" type="checkbox" checked /> Auto-next</label>
+          <button class="icon-btn" data-close aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z" /></svg>
+          </button>
+        </div>
+        <div id="ep-grid" class="ep-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/home-logic.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

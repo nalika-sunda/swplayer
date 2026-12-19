@@ -1,0 +1,9 @@
+.cache/
+.playwright-mcp/
+.DS_Store
+node_modules/
+videos/
+.superpowers/
+.pytest_cache/
+__pycache__/
+*.pyc

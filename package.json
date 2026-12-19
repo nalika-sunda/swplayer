@@ -1,0 +1,12 @@
+{
+  "name": "afterglow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-screen vertical video player for phones — plays a folder of mp4 episodes back to back.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
